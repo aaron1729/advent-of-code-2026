@@ -1,7 +1,7 @@
 from collections import defaultdict
 
 with open("inputs/06.txt", "r") as f:
-    lines = f.read().split("\n")
+    lines = f.read().splitlines()
 
 # store adjacencies as a dict of sets.
 
@@ -51,9 +51,9 @@ print(f"{diagonal[middle_idx] = }")
 #####
 
 # walk through the grid of lights lexicographically w.r.t. an arbitrary initial orientation.
-# along the way, note the locations of the IDs 1, 2, 3, and 2006.
+# along the way, note the locations of the IDs 1, 2, 3, and 2026.
 # then, find the affine-linear transformation R^2 -> R^2 that behaves as indicated on the lights with IDs 1, 2, and 3,
-# and apply it to the location of the light with ID 2006.
+# and apply it to the location of the light with ID 2026.
 
 # read out a row beginning at starting_corner (previously chosen to be 903), as follows.
     # at the initial vertex, choose one of the two neighbors.
@@ -78,9 +78,9 @@ for l in [row_0, col_0]:
                 next_vertex = vertex
         if next_vertex in indices_to_watch_for:
             print(f"found {next_vertex = }")
-            if l == row_0:
+            if l is row_0:
                 coords[next_vertex] = (0, len(row_0))
-            elif l == col_0:
+            elif l is col_0:
                 coords[next_vertex] = (len(col_0), 0)
         l.append(next_vertex)
 
@@ -90,7 +90,7 @@ print(f"{row_0 = }\n{col_0 = }")
 
 grid.append(row_0)
 
-for row_idx in range(1, 41):
+for row_idx in range(1, len(diagonal)):
     row = [col_0[row_idx]]
     while len(row) < len(diagonal):
         # to find the new vertex, intersect the neighbors of the vertices to the left and below and discard the vertex that's already appeared.
