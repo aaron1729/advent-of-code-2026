@@ -42,6 +42,7 @@ def solve(region):
             if num_steps > max_num_steps_visited:
                 max_num_steps_visited = num_steps
                 print(f"now visiting nodes that are {num_steps} away.")
+            visited.add(coords)
             r, c = coords
             possible_neighbors = [(r - 1, c), (r + 1, c), (r, c - 1), (r, c + 1)]
             for r_neigh, c_neigh in possible_neighbors:
