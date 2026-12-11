@@ -100,7 +100,7 @@ def solve_2(region):
         coords_tuple, num_steps = to_visit.popleft()
         if num_steps > max_num_steps_visited:
             max_num_steps_visited = num_steps
-            print(f"now trying instructions of length {num_steps}")
+            print(f"now trying instructions of length: {num_steps}\n\t{len(to_visit) = }")
         num_steps_new = num_steps + 1
         visited.add(coords_tuple)
         possible_new_coords_tuple_list = []
