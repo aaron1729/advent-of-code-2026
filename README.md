@@ -10,7 +10,7 @@ running log:
 7. finished part 1
     * part 2 seems trivially solvable with a linear algebra solver, but more interesting to do by-hand
 8. finished
-9. barely started
+9. essentially not started (yet!)
 10. finished part 1
     * part 2 solution works on the smaller example inputs, but after 8 hours of running on the actual inputs was still only partway through the second maze, with outputs:
 ```
